@@ -4,16 +4,14 @@ import type { Post } from "@/types/post";
 import TodoItem from "../Todos/TodoItem";
 import type { Todo } from "@/types/todo";
 import { PlusOutlined } from "@ant-design/icons";
-import { useAddPost } from "@/hooks/usePosts";
+import { useAddPost } from "@/modules/Posts/usePosts";
 
 interface Props {
   posts?: Post[];
   todos?: Todo[];
 }
 
-
 const UserTabs = ({ posts, todos }: Props) => {
-
   const addPostMutation = useAddPost();
   return (
     <Tabs

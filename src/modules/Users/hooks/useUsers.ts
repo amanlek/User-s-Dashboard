@@ -1,4 +1,4 @@
-import { getUsers } from "@/api/userApi";
+import { getUsers } from "@/modules/Users/userApi";
 import type { UsersResponse } from "@/types/users";
 import { useQuery } from "@tanstack/react-query";
 

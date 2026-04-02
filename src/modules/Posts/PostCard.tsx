@@ -7,7 +7,7 @@ import {
   EditOutlined,
 } from "@ant-design/icons";
 import type { Post } from "@/types/post";
-import { useDeletePost, useUpdatePost } from "@/hooks/usePosts";
+import { useDeletePost, useUpdatePost } from "@/modules/Posts/usePosts";
 
 const { Title, Text, Paragraph } = Typography;
 

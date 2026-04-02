@@ -1,11 +1,13 @@
 import { Row, Col, Spin } from "antd";
 import { useParams } from "react-router-dom";
-import useUser from "@/hooks/useUser";
-import usePosts from "@/hooks/usePosts";
+import useUser from "@/modules/Users/hooks/useUser";
+import usePosts from "@/modules/Posts/usePosts";
 
 import UserProfileCard from "./UserProfileCard";
 import UserTabs from "./UserTabs";
-import useTodos from "@/hooks/useTodos";
+import useTodos from "@/modules/Todos/useTodos";
+import useUserContext from "./hooks/useUserContext";
+import { useEffect } from "react";
 
 const UserDetails = () => {
   const { id } = useParams();
@@ -13,9 +15,19 @@ const UserDetails = () => {
   const { data: posts, isLoading: postsLoading } = usePosts(id);
   const { data: todos, isLoading: todosLoading } = useTodos(id);
 
+  const { setUser } = useUserContext();
+
+  useEffect(() => {
+    if (user) {
+      setUser(user);
+    }
+  }, [user, setUser]);
+
   if (postsLoading || todosLoading) {
     return <Spin size="large" />;
   }
+
+  // Set global user when fetched
 
   return (
     <Row gutter={[16, 16]}>

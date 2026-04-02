@@ -1,21 +1,8 @@
-import usePosts  from "@/hooks/usePosts";
+import usePosts from "@/modules/Posts/usePosts";
 import type { Post } from "@/types/post";
-import {
-  Card,
-  Typography,
-  Spin,
-  Empty,
-  Table,
-  Tag,
-  Tooltip,
-  
-  
-} from "antd";
-
-
+import { Card, Typography, Spin, Empty, Table, Tag, Tooltip } from "antd";
 
 const { Title } = Typography;
-
 
 const columns = [
   {
@@ -46,14 +33,14 @@ const columns = [
   {
     title: "Likes",
     key: "likes",
-    render: ( record: Post) => (
+    render: (record: Post) => (
       <Tag color="green">{record.reactions?.likes}</Tag>
     ),
   },
   {
     title: "Dislikes",
     key: "dislikes",
-    render: ( record: Post) => (
+    render: (record: Post) => (
       <Tag color="red">{record.reactions?.dislikes}</Tag>
     ),
   },
@@ -99,9 +86,6 @@ const PostsList = () => {
           className="styled-table"
         />
       )}
-
-
-      
     </Card>
   );
 };

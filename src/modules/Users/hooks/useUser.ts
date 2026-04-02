@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getUser } from "@/api/userApi";
+import { getUser } from "@/modules/Users/userApi";
 import type { User } from "@/types/users";
 
 const useUser = (id: string) => {

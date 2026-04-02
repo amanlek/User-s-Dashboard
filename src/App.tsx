@@ -6,20 +6,23 @@ import PostsList from "./modules/Posts/PostsList";
 import TodosList from "./modules/Todos/TodosList";
 import UsersList from "./modules/Users/UsersList";
 import AppLayout from "./components/AppLayout";
+import UserProvider from "./modules/Users/userProvider";
 
 const queryClient = new QueryClient();
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AppLayout>
-        <Routes>
-          <Route path="/" element={<UsersList />} />
-          <Route path="/users/:id" element={<UserDetails />} />
-          <Route path="/posts" element={<PostsList />} />
-          <Route path="/todos" element={<TodosList />} />
-        </Routes>
-      </AppLayout>
+      <UserProvider>
+        <AppLayout>
+          <Routes>
+            <Route path="/" element={<UsersList />} />
+            <Route path="/users/:id" element={<UserDetails />} />
+            <Route path="/posts" element={<PostsList />} />
+            <Route path="/todos" element={<TodosList />} />
+          </Routes>
+        </AppLayout>
+      </UserProvider>
     </QueryClientProvider>
   );
 }

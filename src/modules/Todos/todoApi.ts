@@ -1,4 +1,4 @@
-import api from "./baseApiInstance";
+import api from "@/api/baseApiInstance";
 import type { TodosResponse } from "@/types/todo";
 
 export const getTodos = async (): Promise<TodosResponse> => {

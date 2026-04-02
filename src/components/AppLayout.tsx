@@ -7,6 +7,7 @@ import {
 } from "@ant-design/icons";
 import { Link, useLocation } from "react-router-dom";
 import { useState, type ReactNode } from "react";
+import useUserContext from "@/modules/Users/hooks/useUserContext";
 
 const { Header, Sider, Content } = Layout;
 const { Title, Text } = Typography;
@@ -15,11 +16,16 @@ interface Props {
   children: ReactNode;
 }
 
-const AppLayout = ({ children }:Props) => {
+const AppLayout = ({ children }: Props) => {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
+  const { user } = useUserContext();
   return (
-    <Layout style={{ minHeight: "100vh" }}>
+    <Layout
+      style={{
+        minHeight: "100vh",
+      }}
+    >
       {/* SIDEBAR */}
       <Sider
         collapsible
@@ -90,7 +96,7 @@ const AppLayout = ({ children }:Props) => {
           </Title>
 
           <Space>
-            <Text>Welcome, User</Text>
+            <Text>Welcome, {user ? `${user.firstName}` : "Guest"}</Text>
             <Avatar icon={<UserOutlined />} />
           </Space>
         </Header>

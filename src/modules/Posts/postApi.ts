@@ -1,4 +1,4 @@
-import api from "./baseApiInstance";
+import api from "@/api/baseApiInstance";
 
 import type { Post, PostsResponse } from "@/types/post";
 

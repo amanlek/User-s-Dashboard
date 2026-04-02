@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getTodo, getTodos } from "@/api/todoApi";
+import { getTodo, getTodos } from "./todoApi";
 import type { TodosResponse } from "@/types/todo";
 
 const useTodos = (UserId?: string ) => {

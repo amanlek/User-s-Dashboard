@@ -1,4 +1,4 @@
-import useTodos from "@/hooks/useTodos";
+import useTodos from "@/modules/Todos/useTodos";
 import TodoItem from "@/modules/Todos/TodoItem";
 import { Card, Typography, Space, Spin, Empty } from "antd";
 
@@ -7,7 +7,6 @@ const { Title } = Typography;
 const TodosList = () => {
   const { data, isLoading } = useTodos();
 
-  
   if (isLoading) {
     return (
       <div style={{ display: "flex", justifyContent: "center", marginTop: 50 }}>
@@ -22,7 +21,7 @@ const TodosList = () => {
     <Card style={{ borderRadius: 12 }} bodyStyle={{ padding: 20 }}>
       {/* Title */}
       <Title level={4} style={{ marginBottom: 16 }}>
-         Todos
+        Todos
       </Title>
 
       {/* Empty State */}

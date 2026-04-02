@@ -1,4 +1,4 @@
-import api from "./baseApiInstance";
+import api from "@/api/baseApiInstance";
 import type { UsersResponse, User } from "@/types/users";
 
 export const getUsers = async (): Promise<UsersResponse> => {
